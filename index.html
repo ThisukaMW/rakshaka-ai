@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rakshaka AI · Geveo Ignite 2026 · Final</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --ink:#0f2a20; --ink2:#3d5247; --mute:#6b7d72; --bg:#f4f6f2; --card:#ffffff; --line:#dfe6dd;
+  --green:#1f7a4d; --green2:#2f9a63; --mint:#8fd3a8; --dark:#0f2a20; --dark2:#163828;
+  --red:#c0392b; --amber:#b5600f; --amberbg:#fbeedd; --soft:#e7efe6;
+  --head:"Space Grotesk","Segoe UI",sans-serif;
+  --body:"Inter","Noto Sans Sinhala","Noto Sans Tamil","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(--body);color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+section.slide{position:absolute;inset:0;width:1920px;height:1080px;background:var(--bg);padding:96px 128px 80px;display:none;overflow:hidden}
+section.slide.active{display:block}
+section.dark{background:var(--dark);color:#f4f6f2}
+section.green{background:#1d6b45;color:#f4f6f2}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.01em}
+h1{font-size:92px;font-weight:700;line-height:1.02}
+h2{font-size:60px;font-weight:700;line-height:1.08;margin-bottom:40px}
+h3{font-size:34px;font-weight:600;line-height:1.2;margin-bottom:14px}
+p{margin:0;font-size:30px;line-height:1.4}
+.kicker{font-family:var(--head);font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.dark .kicker,.green .kicker{color:var(--mint)}
+.rubric{display:inline-block;font-size:22px;font-weight:600;background:var(--soft);color:var(--green);padding:7px 16px;border-radius:20px;margin-bottom:22px}
+.src{position:absolute;left:128px;right:128px;bottom:36px;font-size:19px;color:var(--mute);line-height:1.35}
+.dark .src,.green .src{color:#9fb5a8}
+.pg{position:absolute;right:56px;bottom:30px;font-size:20px;color:var(--mute);font-family:var(--head)}
+.dark .pg,.green .pg{color:#9fb5a8}
+.who{position:absolute;right:56px;top:34px;font-size:18px;color:var(--mute);font-family:var(--head);letter-spacing:.08em;text-transform:uppercase}
+.dark .who,.green .who{color:#9fb5a8}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 36px}
+.card p{font-size:27px;color:var(--ink2)}
+.card ul{margin:0;padding-left:30px}.card li{font-size:27px;line-height:1.38;color:var(--ink2);margin:6px 0}
+.big{font-family:var(--head);font-size:84px;font-weight:700;color:var(--green);line-height:1;margin-bottom:14px}
+.big.amber{color:var(--amber)}
+.bar{background:var(--dark);color:#f4f6f2;border-radius:18px;padding:26px 34px;font-size:30px;font-weight:500;margin-top:30px}
+.bar b{color:var(--mint)}
+.note{background:var(--amberbg);border-radius:16px;padding:20px 28px;font-size:26px;color:#6a3b0a;margin-top:26px}
+.tag{display:inline-block;font-size:22px;font-weight:700;padding:6px 14px;border-radius:10px;letter-spacing:.04em}
+.t-scam{background:#fbe1de;color:var(--red)}.t-ns{background:var(--amberbg);color:var(--amber)}.t-safe{background:#dcf1e3;color:var(--green)}
+.t-built{background:#dcf1e3;color:var(--green)}.t-plan{background:#e8eaf6;color:#3a4aa0}
+table.t{width:100%;border-collapse:collapse;font-size:27px}
+table.t th{background:var(--dark);color:#f4f6f2;text-align:left;font-weight:600;padding:16px 20px;font-size:25px}
+table.t td{padding:15px 20px;border-bottom:1px solid var(--line);background:#fff}
+table.t tr.hl td{background:#e9f5ec;font-weight:600}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.frag{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.frag.on{opacity:1;transform:none}
+svg text{font-family:var(--body)}
+/* ---------- slide 1: rising messages ---------- */
+#hook h1{text-align:center;font-size:80px;margin-top:-20px}
+#feed{position:absolute;left:150px;right:150px;top:190px;height:600px;display:flex;flex-direction:column;justify-content:flex-end;gap:0}
+.msg{align-self:flex-start;white-space:nowrap;background:#f7f8f4;color:#111;font-size:28px;font-weight:600;border-radius:18px;padding:0 26px;max-height:0;opacity:0;margin:0;transform:translateY(60px);overflow:hidden;
+  transition:max-height .5s ease,opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),margin .5s ease,padding .5s ease;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.msg.r{align-self:flex-end}
+.msg.in{max-height:90px;opacity:1;transform:none;margin:9px 0;padding:14px 26px}
+.msg.si{font-family:"Noto Sans Sinhala","Inter",sans-serif}.msg.ta{font-family:"Noto Sans Tamil","Inter",sans-serif}
+#hookq{position:absolute;left:0;right:0;top:850px;text-align:center;font-family:var(--head);font-size:64px;font-weight:700;color:#5fd08f;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+#hookq.in{opacity:1;transform:none}
+#hook{background:radial-gradient(ellipse at 50% 30%,#2a2f2c 0%,#121412 70%)}
+/* flow */
+.flow{display:flex;align-items:center;gap:22px}
+.node{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 26px;font-size:27px;text-align:center;min-width:220px}
+.node b{display:block;font-family:var(--head);font-size:30px;margin-bottom:6px}
+.arrow{font-size:46px;color:var(--green)}
+.verdicts{display:flex;flex-direction:column;gap:16px}
+.v{border-radius:16px;padding:16px 24px;font-size:26px;color:#fff;min-width:430px}
+.v b{font-family:var(--head);font-size:30px;display:block}
+.v1{background:var(--red)}.v2{background:var(--amber)}.v3{background:var(--green)}
+img.shot{display:block;border-radius:18px;box-shadow:0 18px 50px rgba(15,42,32,.18);border:1px solid var(--line)}
+video{display:block;border-radius:18px;background:#000;box-shadow:0 18px 50px rgba(15,42,32,.25)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mini{font-size:24px;color:var(--mute)}
+.lbl{font-size:22px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:12px;font-family:var(--head)}
+.gate{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 28px 24px;display:flex;flex-direction:column}
+.gate.first{background:var(--dark);color:#f4f6f2;border-color:var(--dark)}
+.gate .m{font-family:var(--head);font-size:22px;font-weight:700;letter-spacing:.12em;color:var(--green)}
+.gate.first .m{color:var(--mint)}
+.gate h3{font-size:34px;margin:8px 0 12px}
+.gate p{font-size:24px;line-height:1.38;color:var(--ink2)}
+.gate.first p{color:#d5e2da}
+.gate .build{margin-top:14px;font-size:23px;line-height:1.36;color:#3a4aa0;background:#eef0fa;border-radius:12px;padding:12px 16px}
+.gate.first .build{background:#22473a;color:#cfe0ff}
+.gate .gt{margin-top:auto;padding-top:16px;font-size:23px;font-weight:700;color:var(--amber)}
+.gate.first .gt{color:#ffc27a}
+/* notes */
+aside.notes{display:none}
+#notesbar{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(10,20,15,.94);color:#e9f1ec;font:16px/1.5 "Segoe UI",sans-serif;padding:14px 22px;display:none;z-index:9}
+#notesbar.on{display:block}
+#help{position:fixed;left:12px;top:10px;color:#777;font:12px "Segoe UI",sans-serif;z-index:8}
+
+#bar{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:10;transition:opacity .3s}
+#bar.hide{opacity:0;pointer-events:none}
+#bar button{font:600 15px "Segoe UI",sans-serif;background:rgba(15,42,32,.92);color:#fff;border:1px solid #2e6b4f;border-radius:10px;padding:10px 14px;cursor:pointer}
+#bar button:hover{background:#1f7a4d}
+#bar #fs{background:#1f7a4d}
+@media print{
+  #bar{display:none!important}
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  section.slide{display:block!important;position:relative;page-break-after:always;break-after:page}
+  .frag{opacity:1!important;transform:none!important}
+  .msg{max-height:90px!important;opacity:1!important;transform:none!important;margin:9px 0!important;padding:14px 26px!important;transition:none!important}
+  #hookq{opacity:1!important;transform:none!important}
+  #notesbar,#help{display:none!important}
+  video{display:none}
+  .printonly{display:block!important}
+}
+@media screen{.printonly{display:none!important}}
+</style>
+</head>
+<body>
+<div id="help" class="nohelp">→ / Space next · ← back · F or the ⛶ button: full screen · R replay slide 1</div>
+<div id="stage">
+
+<section class="slide dark" id="hook" data-who="Geemal">
+  <h1>Getting messages like these?</h1>
+  <div id="feed">
+    <div class="msg si">ඔබගේ පාර්සලය රේගුවේ රඳවා ඇත. Rs. 2,500 ගෙවන්න tinyurl.example/abc</div>
+    <div class="msg r">Invest Rs. 5,000 and get double in 7 days. 100% guaranteed profit. Join now lk-refund.example</div>
+    <div class="msg">Bro USDT trading group ekata join wenna, daily 8% return. Admin 07X-XXXXXXX</div>
+    <div class="msg r ta">இலவச 50GB டேட்டா! இந்த இணைப்பைக் கிளிக் செய்யவும் free-data.example</div>
+    <div class="msg">Ungal peyaril court order vandhirukku. Udane 07X-XXXXXXX ku call pannunga</div>
+    <div class="msg r si">ඩිජිටල් හැඳුනුම්පත සක්‍රීය කිරීමට QR එක ස්කෑන් කරන්න secure-verify.example</div>
+    <div class="msg">You have a pending tax refund of Rs. 1,000,000. Submit your card details at lk-refund.example</div>
+    <div class="msg r">Oyata Rs. 500,000 ka thaggak dinala. Service fee eka Rs. 3,000 gewala ganna</div>
+  </div>
+  <div id="hookq">Too many scams. Which one is real?</div>
+  <div class="src" style="text-align:center">Scam message types collected in our research, in Sinhala, Tamil, English, Singlish and Tanglish. Numbers and links are safe placeholders.</div>
+</section>
+
+<section class="slide green" data-who="Geemal">
+  <div style="margin-top:150px;max-width:1500px">
+    <h1 style="font-size:88px">Keep your hand up if you weren't sure, even for a second.</h1>
+    <p style="font-size:38px;margin-top:60px;font-style:italic;color:#e4f2e9">"My mother got the fake SLKPOST message three times in one week, and asked me if she should pay."</p>
+    <p style="font-size:28px;margin-top:18px;color:#b9dcc6">Thisuka, our team member</p>
+    <p style="font-size:36px;margin-top:70px;font-weight:600">We designed Rakshaka for that moment of doubt.</p>
+  </div>
+</section>
+
+<section class="slide" data-who="Geemal">
+  <div class="kicker">The problem</div>
+  <h2>It is big, it is growing, and it lands on banks</h2>
+  <div class="grid g4">
+    <div class="card"><div class="big">12,650+</div><p>complaints to Sri Lanka CERT in 2025</p></div>
+    <div class="card"><div class="big">1 in 7</div><p>SMS with a link on Dialog's network was suspicious: about 6M in 33 days</p></div>
+    <div class="card"><div class="big">~80%</div><p>rise in scam and fraud complaints to the Central Bank, 2023 to 2025</p></div>
+    <div class="card"><div class="big">79%</div><p>of all complaints to the Central Bank are about licensed banks</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card"><p><b style="color:var(--ink)">In a Dialog survey,</b> 1 in 5 people had been targeted in the past two years, about half of them fell for it, and 30% of victims lost more than a month's income.</p></div>
+    <div class="card"><p><b style="color:var(--ink)">The Central Bank says</b> "financial institutions and fintech providers form the <b style="color:var(--green)">first line of defence</b>." Older people, pensioners and first-time phone users are hit hardest.</p></div>
+  </div>
+  <div class="src">Sources: SLCERT via Sunday Times (1 Jan 2026); GSMA case study, Dialog Axiata scam-URL screening (Sep 2026); Daily FT (9 Jun 2026), CBSL Financial Consumer Relations Dept; CBSL Governor keynote (2 Jun 2026).</div>
+</section>
+
+<section class="slide" data-who="Geemal → Thisuka">
+  <div class="kicker">Our solution</div>
+  <h2>Rakshaka AI: forward it, get a clear answer in seconds</h2>
+  <div class="flow" style="margin-top:40px">
+    <div class="node"><b>Suspicious message</b>SMS or WhatsApp</div><div class="arrow">→</div>
+    <div class="node"><b>1 · Forward</b>to Rakshaka on WhatsApp,<br>the bank app or website</div><div class="arrow">→</div>
+    <div class="node"><b>2 · Check</b>reads the wording in<br>5 language forms</div><div class="arrow">→</div>
+    <div class="verdicts">
+      <div class="v v1"><b>SCAM</b>don't click, don't pay; here is why</div>
+      <div class="v v2"><b>NOT SURE</b>a person checks it; never says "safe"</div>
+      <div class="v v3"><b>LIKELY SAFE</b>still: never share an OTP or PIN</div>
+    </div>
+  </div>
+  <div class="bar" style="margin-top:56px">Every answer says <b>why</b> and <b>what to do next</b>, in the person's own language. Free for the public; <b>banks pay</b> for it to protect their customers.</div>
+</section>
+
+<section class="slide" data-who="Thisuka">
+  <div class="rubric">Rubric 1 · Technical &amp; operational feasibility</div>
+  <h2 style="margin-bottom:24px">What the customer sees</h2>
+  <img class="shot" src="media/whatsapp_flow.png" alt="Three phone screens: an SLKPOST scam SMS being shared to Rakshaka AI; a Sinhala SCAM verdict with reasons, steps and a voice note; a Singlish 'new number' message marked NOT SURE, then confirmed as SCAM by an analyst 25 minutes later" style="width:1290px;margin:0 auto">
+  <div class="src">Design mock-up of the pilot WhatsApp channel. It calls the same /predict API as the working prototype. Messages are illustrative.</div>
+</section>
+
+<section class="slide" data-who="Thisuka">
+  <div class="rubric">Rubric 1 · Technical &amp; operational feasibility</div>
+  <h2 style="margin-bottom:24px">Working prototype: see it run</h2>
+  <video id="demo" src="media/demo_short.mp4" poster="media/demo_poster.jpg" controls preload="auto" style="width:1344px;height:756px;margin:0 auto"></video>
+  <img class="printonly shot" src="media/demo_poster.jpg" alt="Opening frame of the demo video" style="width:1344px;margin:0 auto">
+</section>
+
+<section class="slide" data-who="Thisuka">
+  <div class="rubric">Rubric 1 · Technical &amp; operational feasibility</div>
+  <h2>What is built today, and what the pilot adds</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div style="margin-bottom:16px"><span class="tag t-built">BUILT AND TESTED</span></div>
+      <ul>
+        <li><b>Checker API</b> (FastAPI): SCAM / NOT SURE / LIKELY SAFE, with a score and next steps</li>
+        <li><b>Model</b> for Sinhala, Tamil, English, Singlish, Tanglish; runs on CPU, no GPU</li>
+        <li><b>Drift monitor</b>: alerts when scammers change wording</li>
+        <li><b>Human review queue</b> and <b>gated retraining</b> with rollback</li>
+        <li><b>Privacy</b>: auto-handled messages keep only a hash; text waiting for review is erased after 7 days; admin sign-in</li>
+        <li>Docker deployment; <b>48 automated tests</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:16px"><span class="tag t-plan">BUILT IN THE PILOT</span></div>
+      <ul>
+        <li><b>WhatsApp bot</b> on the same API, with <b>reasons and voice in Sinhala and Tamil</b></li>
+        <li><b>Redaction</b> of OTPs, account and card numbers before anything is stored</li>
+        <li><b>Link reputation</b> check (Google Web Risk)</li>
+        <li><b>Bank connector</b> and the Radar dashboard for the fraud team</li>
+        <li><b>Real labelled data</b>: native speakers label samples in every language</li>
+        <li>Independent test, penetration test, privacy impact assessment</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bar">The hard part, the <b>model loop</b> that notices new scams and updates safely, already works. The pilot adds channels and bank plumbing.</div>
+</section>
+
+<section class="slide" data-who="Thisuka">
+  <div class="rubric">Rubric 1 · Technical &amp; operational feasibility</div>
+  <h2>Our results, including what is not good enough yet</h2>
+  <div class="grid g4">
+    <div class="card"><div class="big">190/190</div><p>test scams caught on our held-out test set</p></div>
+    <div class="card"><div class="big">0.93</div><p>balanced accuracy; 11 of 74 normal messages wrongly flagged</p></div>
+    <div class="card"><div class="big">0.98</div><p>on a separate Sinhala and Tanglish set it never trained on</p></div>
+    <div class="card"><div class="big">4/4</div><p>real scams we tried got NOT SURE; none was called "safe"</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card" style="border-left:8px solid var(--amber)"><h3>Our known gap</h3><p>Genuine <b>Sinhala</b> messages score only <b>0.63</b>: too many are flagged as scams. The fix is real Sinhala data labelled by native speakers, which is the first job of the pilot.</p></div>
+    <div class="card" style="border-left:8px solid var(--green)"><h3>Why we can still launch safely</h3><p>All scores come from <b>synthetic</b> data. So the pilot starts in <b>shadow mode</b>, and goes live only after zero false "safe" on 300 confirmed scams per language.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-who="Chanith">
+  <div class="rubric">Rubric 2 · Business value &amp; market potential</div>
+  <h2 style="margin-bottom:28px">Who pays: banks, to protect their own customers</h2>
+  <div style="display:grid;grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <div>
+      <div class="card" style="margin-bottom:22px"><div class="lbl">The public</div><p>Always free. They forward a message and get an answer.</p></div>
+      <div class="card"><div class="lbl">The bank pays for</div><ul>
+        <li>Fewer scam calls to its help line</li>
+        <li>Early warning of scams that copy its name</li>
+        <li>Answers in Sinhala, Tamil and English, even for scams with no link</li>
+        <li>Evidence it acts as the "first line of defence"</li></ul></div>
+      <p class="mini" style="margin-top:18px">Buyers: fraud lead and contact-centre manager; then risk, information security, privacy and procurement.</p>
+    </div>
+    <div>
+      <img class="shot" src="media/scam_wave_radar.png" alt="Rakshaka Radar dashboard mock-up for a bank fraud team: an alert about a new fake 'card suspended' SMS wave, KPI tiles, a line chart of the top three scam waves and a table of six waves" style="width:1000px">
+      <p class="mini" style="margin-top:12px">Rakshaka Radar (design mock-up, illustrative data): what the bank's fraud team sees.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-who="Chanith">
+  <div class="rubric">Rubric 2 · Business value &amp; market potential</div>
+  <h2>Why nothing else solves this</h2>
+  <table class="t">
+    <tr><th style="width:30%"></th><th>Dialog SMS link screening</th><th>Google / WhatsApp tools</th><th>ScamShield (Singapore)</th><th style="background:var(--green)">Rakshaka AI</th></tr>
+    <tr><td><b>Works on WhatsApp</b></td><td>No</td><td>Partly</td><td>Yes</td><td><b>Yes (pilot)</b></td></tr>
+    <tr><td><b>Explains in Sinhala and Tamil</b></td><td>No</td><td>No</td><td>No</td><td><b>Yes (pilot)</b></td></tr>
+    <tr><td><b>Says why and what to do</b></td><td>No</td><td>Warning only</td><td>Verdict only</td><td><b>Yes (pilot)</b></td></tr>
+    <tr><td><b>Catches scams with no link</b></td><td>No (screens links)</td><td>Partly</td><td>Yes</td><td><b>Yes</b></td></tr>
+    <tr><td><b>Available in Sri Lanka</b></td><td>Yes (one network)</td><td>Limited</td><td>No</td><td><b>Pilot in Year 1</b></td></tr>
+  </table>
+  <div class="bar">Singapore proved people will forward scams to a bot. Telcos block links. <b>We explain the message, in our languages, for the bank.</b></div>
+  <div class="src">Sources: GSMA Dialog case study (Sep 2026); dialog.lk/scam-awareness; Android Authority (Sep 2026); BleepingComputer (2026); scamshield.org.sg.</div>
+</section>
+
+<section class="slide" data-who="Chanith">
+  <div class="rubric">Rubric 2 · Business value &amp; market potential</div>
+  <h2>A market we can size, and a share we can win</h2>
+  <div id="mkt" style="margin-top:20px"></div>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card"><div class="lbl">Who buys</div><p>30 licensed banks (24 commercial, 6 specialised) and 31 finance companies: 61 buyers.</p></div>
+    <div class="card"><div class="lbl">Who we target first</div><p>24 accounts: 4 high-volume banks, 8 mid-volume banks and 12 entry accounts with a consumer app and fraud team.</p></div>
+    <div class="card"><div class="lbl">What we forecast</div><p>Only what we can win: 5 accounts by month 36 and 10 by month 60.</p></div>
+  </div>
+  <div class="src">Sources: CBSL Annual Economic Review 2025 (24 licensed commercial banks incl. 11 foreign, 6 licensed specialised banks); CBSL finance company register (Sep 2026). Yearly values use our plan prices; they are planning assumptions. Rakshaka Plan (Dec 2026).</div>
+</section>
+
+<section class="slide" data-who="Chanith">
+  <div class="rubric">Rubric 3 · Financial viability &amp; ROI</div>
+  <h2>Banks only: sales pass costs in Year 3</h2>
+  <div style="display:grid;grid-template-columns:1020px 1fr;gap:40px">
+    <div class="card" style="padding:26px 28px"><div class="lbl">Sales and costs each year (Rs millions)</div><div id="fc"></div></div>
+    <div class="card" style="padding:26px 28px"><div class="lbl">Cash in the bank, end of year (Rs M)</div><div id="cash"></div><p class="mini" style="margin-top:4px">Deepest: −Rs 7.55M in month 25</p></div>
+  </div>
+  <div class="bar" style="margin-top:22px;padding:20px 30px;font-size:28px">Banks pay <b>Rs 120,000 to 400,000 a month</b> plus usage · Year 3 margin <b>32.3%</b> · cash back above zero in <b>month 46</b> · 5-year NPV <b>Rs 4.14M</b> at 20%</div>
+  <div class="src">Base case, one contract at a time: Bank A from month 13, Finance B month 19, Bank C month 24. Before tax; no telco, grants or sponsor income. Source: Rakshaka Plan (Dec 2026).</div>
+</section>
+
+<section class="slide" data-who="Geemal">
+  <div class="rubric">Rubric 4 · Implementation &amp; scalability</div>
+  <h2>Money is released only when each gate is passed</h2>
+  <div class="grid g4" style="align-items:stretch">
+    <div class="gate first"><div class="m">MONTHS 1–4</div><h3>Prove demand</h3><p>Talk to 3+ banks and 2 finance companies. Insurance quotes, a pilot sponsor. Spend cap Rs 2.68M.</p>
+      <div class="build">Build: WhatsApp bot, redaction, link check, CI on every change</div><div class="gt">Gate: signed pilot scope and budget owner</div></div>
+    <div class="gate"><div class="m">MONTHS 5–7</div><h3>Shadow pilot</h3><p>12 weeks beside the bank's help line. Customers see nothing yet. Native speakers label samples in every language.</p>
+      <div class="build">Build: bank connector, Radar v1, retrain on real labels</div><div class="gt">Gate: measured results</div></div>
+    <div class="gate"><div class="m">MONTHS 8–12</div><h3>Acceptance test</h3><p>Zero false "safe" on 300 confirmed scams per language, and NOT SURE under 20%.</p>
+      <div class="build">Build: independent test, penetration test, privacy assessment</div><div class="gt">Gate: bank approval and contract</div></div>
+    <div class="gate"><div class="m">MONTH 13 ON</div><h3>Launch and grow</h3><p>Bank A in month 13, Finance B in month 19, Bank C in month 24, all on the same connector.</p>
+      <div class="build">Build: one platform, a separate space per client</div><div class="gt">Gate: renewals and new clients</div></div>
+  </div>
+  <div class="bar">A failed pilot is a <b>stop decision</b>, not a delayed sale.</div>
+</section>
+
+<section class="slide" data-who="Geemal">
+  <div class="rubric">Rubric 4 · Implementation &amp; scalability</div>
+  <h2>Costs grow slowly as customers grow</h2>
+  <div style="display:grid;grid-template-columns:820px 1fr;gap:36px">
+    <div class="card" style="padding:26px 28px"><div class="lbl">Monthly running cost (Rs)</div><div id="host"></div></div>
+    <div>
+      <div class="card" style="margin-bottom:16px;padding:24px 30px"><div class="lbl">Light to run</div><p style="font-size:25px">The model runs on an ordinary CPU, no GPU. The prototype server costs about USD 24 a month; production is budgeted at USD 100 plus USD 65 per client.</p></div>
+      <div class="card" style="margin-bottom:16px;padding:24px 30px"><div class="lbl">Scales out, not up</div><p style="font-size:25px">The model is small and loads in every server, so we add copies behind a load balancer. The pilot moves logs to a managed database.</p></div>
+      <div class="card" style="padding:24px 30px"><div class="lbl">One connector, reused</div><p style="font-size:25px">Every new bank or finance company uses the same connector and its own space. Staff grow at clients 4 and 8.</p></div>
+    </div>
+  </div>
+  <div class="src">At Rs 330 per USD. Month 60 covers about 375,000 checks a month. Sources: Rakshaka Plan (Dec 2026), cost design; AWS Lightsail pricing.</div>
+</section>
+
+<section class="slide" data-who="Geemal">
+  <div class="kicker">What we ask for</div>
+  <h2>Fund the pilot in stages</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><div class="big">Rs 2.68M</div><p>for months 1–4, to prove demand and build the WhatsApp channel</p></div>
+    <div class="card"><div class="big">1 bank</div><p>partner bank for a paid 3-month pilot (Rs 600,000)</p></div>
+    <div class="card"><div class="big">Rs 9.06M</div><p>maximum in total: the largest cash gap plus 20%, released gate by gate</p></div>
+  </div>
+  <div class="bar" style="margin-top:40px">If a gate fails, we stop, and the money not yet released is never spent.</div>
+  <div class="lbl" style="margin-top:46px">In one line each</div>
+  <div class="grid g4">
+    <div class="card" style="padding:24px 28px"><div class="lbl">Feasible</div><p style="font-size:25px">The model loop is built and tested; the pilot adds channels.</p></div>
+    <div class="card" style="padding:24px 28px"><div class="lbl">Valuable</div><p style="font-size:25px">79% of Central Bank complaints are about banks, the "first line of defence".</p></div>
+    <div class="card" style="padding:24px 28px"><div class="lbl">Viable</div><p style="font-size:25px">Paid from the pilot; sales pass costs in Year 3; NPV Rs 4.14M.</p></div>
+    <div class="card" style="padding:24px 28px"><div class="lbl">Scalable</div><p style="font-size:25px">CPU-only model, one connector for every bank.</p></div>
+  </div>
+  <div class="src">Largest cash gap Rs 7.55M (month 25) × 1.2 = Rs 9.06M. Source: Rakshaka Plan (Dec 2026).</div>
+</section>
+
+<section class="slide dark" data-who="Geemal">
+  <div style="margin-top:190px">
+    <div class="kicker">Rakshaka AI · Team Byte Benders</div>
+    <h1 style="font-size:104px;max-width:1500px">Next time, forward it to Rakshaka before you click.</h1>
+    <p style="font-size:40px;margin-top:60px;color:#cfe0d6">Thank you. Questions?</p>
+  </div>
+  <div class="src" style="font-size:24px">Geemal Fernando · Thisuka Mahiru · Chanith Wijekoon · University of Moratuwa</div>
+</section>
+
+<section class="slide dark" data-who="Backup">
+  <div style="margin-top:300px"><div class="kicker">Backup slides</div><h1>For questions</h1>
+  <p style="margin-top:40px;color:#cfe0d6">A · Pricing &nbsp;·&nbsp; B · Risks &nbsp;·&nbsp; C · Safety and bank rules &nbsp;·&nbsp; D · Telco upside<br>E · Free-version income &nbsp;·&nbsp; F · A bank's own return &nbsp;·&nbsp; G · 5-year table</p></div>
+</section>
+
+<section class="slide" data-who="Backup A">
+  <div class="kicker">Backup A · Pricing</div>
+  <h2>How we charge: a monthly plan plus usage</h2>
+  <table class="t">
+    <tr><th>Plan</th><th>For</th><th class="n">Setup (Rs)</th><th class="n">Monthly (Rs)</th><th class="n">Checks included</th><th class="n">Extra check (Rs)</th></tr>
+    <tr class="hl"><td>Pilot</td><td>the first bank, 3 months</td><td class="n">–</td><td class="n">200,000</td><td class="n">up to 5,000</td><td class="n">–</td></tr>
+    <tr><td>Entry</td><td>finance companies, smaller banks</td><td class="n">300,000</td><td class="n">120,000</td><td class="n">15,000</td><td class="n">4.00</td></tr>
+    <tr><td>Growth</td><td>mid-size banks</td><td class="n">600,000</td><td class="n">250,000</td><td class="n">50,000</td><td class="n">3.00</td></tr>
+    <tr><td>Scale</td><td>large banks</td><td class="n">900,000</td><td class="n">400,000</td><td class="n">100,000</td><td class="n">2.50</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card"><div class="lbl">Example</div><p>A Growth bank sends 65,000 checks in a month:<br><b style="color:var(--ink)">250,000 + 15,000 × Rs 3 = Rs 295,000</b></p></div>
+    <div class="card"><div class="lbl">Contracts</div><p>12-month minimum, billed monthly. The pilot is paid: Rs 600,000 for 3 months. The public always uses it free.</p></div>
+  </div>
+  <div class="src">Prices are negotiation starting points, not verified market rates. Source: Rakshaka Plan (Dec 2026).</div>
+</section>
+
+<section class="slide" data-who="Backup B">
+  <div class="kicker">Backup B · Risks</div>
+  <h2>What could go wrong, and the upside we don't count</h2>
+  <div style="display:grid;grid-template-columns:1000px 1fr;gap:36px">
+    <div class="card" style="padding:26px 28px"><div class="lbl">Cash at the end of Year 5 (Rs M)</div><div id="tor"></div></div>
+    <div>
+      <div class="card" style="margin-bottom:20px"><div class="lbl">Banks sign late</div><p>Bank A is 61% of Year 2 sales. We talk to several banks from month 1, with no exclusive deals.</p></div>
+      <div class="card" style="margin-bottom:20px"><div class="lbl">Wrong answer or data leak</div><p>NOT SURE instead of guessing, stop the affected processing, tell the bank, cyber insurance.</p></div>
+      <div class="card" style="border:2px dashed var(--green);background:#f1f8f3"><div class="lbl">Upside, not in our numbers</div><p>A telco could offer Rakshaka to all its customers on the same platform. We'd welcome it, but the plan works without it.</p></div>
+    </div>
+  </div>
+  <div class="src">A Rs 5M breach in month 36 would raise the largest cash gap to Rs 8.71M. Source: Rakshaka Plan (Dec 2026), sensitivity analysis.</div>
+</section>
+
+<section class="slide" data-who="Backup C">
+  <div class="kicker">Backup C · Safety and bank rules</div>
+  <h2>Safe by design, ready for bank rules</h2>
+  <div class="grid g3">
+    <div class="card"><div class="lbl">Privacy first</div><p>In the pilot, OTPs, account numbers and link codes are removed before anything is saved. No training on customer messages without approval.</p></div>
+    <div class="card"><div class="lbl">Rules we will meet</div><p>CBSL Directions 01 of 2026 (outsourcing) and the Data Protection Act both apply from 1 January 2027. A privacy impact assessment comes before launch.</p></div>
+    <div class="card"><div class="lbl">If something goes wrong</div><p>Stop the affected processing and tell the bank within 15 minutes. Banks must report to CBSL within 2 hours; we give them what they need.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card"><div class="lbl">Drift watch</div><p>Over the last 50 checks: alert if confidence drops by 0.10 or unknown words rise by 0.12. Checks then go to a person.</p></div>
+    <div class="card"><div class="lbl">Never guesses "safe"</div><p>Below 0.60 confidence the answer is NOT SURE and a person reviews it: about 3% of normal traffic in our tests.</p></div>
+    <div class="card"><div class="lbl">Safe updates</div><p>A new model goes live only if it loses at most 0.01 on the regression test. One click rolls back. In the pilot, 0.5% of checks are spot-checked.</p></div>
+  </div>
+  <div class="src">Sources: CBSL Banking Act Directions 01 of 2026; CBSL Circular 02/2025; Personal Data Protection Act commencement. Thresholds are the prototype's current settings (src/api.py).</div>
+</section>
+
+<section class="slide" data-who="Backup D">
+  <div class="kicker">Backup D · Telco upside</div>
+  <h2>If one telco signs: our estimate, not in the plan</h2>
+  <table class="t" style="width:1300px">
+    <tr><th></th><th class="n">Banks only (our plan)</th><th class="n">Plus one telco (upside)</th></tr>
+    <tr><td>Year 1 result</td><td class="n">−Rs 5.05M</td><td class="n">+Rs 1.47M</td></tr>
+    <tr><td>Largest cash gap</td><td class="n">Rs 7.55M</td><td class="n">≈ Rs 2.7M</td></tr>
+    <tr><td>Cash back above zero</td><td class="n">month 46</td><td class="n">≈ month 13</td></tr>
+    <tr><td>5-year NPV (20%)</td><td class="n">Rs 4.14M</td><td class="n">≈ Rs 24M</td></tr>
+  </table>
+  <div class="note">Telco terms are our assumptions: Rs 1.5M setup, Rs 800,000 a month from month 4, Rs 2.2M extra running cost in Year 1. No telco has agreed to this. That is why it is upside, not plan.</div>
+</section>
+
+<section class="slide" data-who="Backup E">
+  <div class="kicker">Backup E · Free-version income</div>
+  <h2>The free version can also earn (not counted)</h2>
+  <div class="grid g3">
+    <div class="card"><div class="lbl">Verified sponsors</div><p>"Protected by [bank or insurer]" safety tips beside each answer. Example: 2 sponsors × Rs 50,000 a month = Rs 1.2M a year.</p></div>
+    <div class="card"><div class="lbl">Scam-trend reports</div><p>Anonymised trends for insurers, regulators and researchers. Example: 2 subscribers × Rs 500,000 = Rs 1.0M a year.</p></div>
+    <div class="card"><div class="lbl">Grants and CSR</div><p>ICTA, startup funds and company CSR programmes that support public safety.</p></div>
+  </div>
+  <div class="note">Our ad rule: no open ad networks, because scammers buy ads too. Ads never use what people forward. The checker is always free for the public.</div>
+</section>
+
+<section class="slide" data-who="Backup F">
+  <div class="kicker">Backup F · A bank's own return</div>
+  <h2>How a bank can judge if it pays off</h2>
+  <div class="flow" style="margin-top:30px">
+    <div class="card" style="text-align:center;min-width:420px"><div class="big">Rs 3.6M</div><p>Growth plan, first year (incl. setup)</p></div><div class="arrow">vs</div>
+    <div class="card" style="text-align:center;min-width:420px"><div class="big">600</div><p>avoided help-line cases a month</p></div><div class="arrow">×</div>
+    <div class="card" style="text-align:center;min-width:420px"><div class="big">Rs 500</div><p>cost of one case (our assumption)</p></div>
+  </div>
+  <div class="bar">The pilot measures the real numbers. The bank continues only if the measured benefit is bigger than the cost.</div>
+  <div class="note">Count only the bank's own costs and losses, net of recoveries. We found no Sri Lankan rule that makes banks repay scam victims, so we don't claim refund savings.</div>
+</section>
+
+<section class="slide" data-who="Backup G">
+  <div class="kicker">Backup G · 5-year table (banks only)</div>
+  <h2>Rs millions, base case</h2>
+  <table class="t" style="width:1400px">
+    <tr><th>Year</th><th class="n">Sales</th><th class="n">Costs</th><th class="n">Result</th><th class="n">Cash at year end</th></tr>
+    <tr><td>1</td><td class="n">0.600</td><td class="n">5.654</td><td class="n">−5.054</td><td class="n">−5.054</td></tr>
+    <tr><td>2</td><td class="n">5.945</td><td class="n">6.196</td><td class="n">−0.251</td><td class="n">−7.370</td></tr>
+    <tr><td>3</td><td class="n">12.150</td><td class="n">8.226</td><td class="n">3.924</td><td class="n">−3.711</td></tr>
+    <tr><td>4</td><td class="n">18.505</td><td class="n">10.310</td><td class="n">8.195</td><td class="n">3.394</td></tr>
+    <tr><td>5</td><td class="n">25.150</td><td class="n">13.241</td><td class="n">11.909</td><td class="n">14.022</td></tr>
+  </table>
+  <div class="note">Largest gap Rs 7.55M in month 25 · funding ceiling Rs 9.06M · payback month 46 · NPV Rs 4.14M at 20% · Year 3 margin 32.3%. Sensitivity (Year 5 cash): price −20% → 3.82; hosting ×2 → 5.43; both → −4.77; slow sales → −4.39.</div>
+</section>
+
+</div>
+<div id="notesbar"></div>
+<div id="bar"><button id="bp" title="Previous (Left arrow)">◀</button><button id="bn" title="Next (Right arrow / Space)">▶</button><button id="fs" title="Full screen (F)">⛶ Full screen</button></div>
+
+<script>
+const slides=[...document.querySelectorAll('section.slide')];
+let cur=0;
+// page numbers + presenter tag
+slides.forEach((s,i)=>{const p=document.createElement('div');p.className='pg';p.textContent=(i+1)+' / '+slides.length;s.appendChild(p);
+  if(s.dataset.who&&!s.dataset.who.startsWith('Backup')){const w=document.createElement('div');w.className='who';w.textContent=s.dataset.who;w.style.display='none';s.appendChild(w);}});
+function fit(){const st=document.getElementById('stage');const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+// ---------- hook animation ----------
+let hookTimers=[],hookDone=false;
+function hookReset(){hookTimers.forEach(clearTimeout);hookTimers=[];hookDone=false;document.querySelectorAll('#feed .msg').forEach(m=>m.classList.remove('in'));document.getElementById('hookq').classList.remove('in');}
+function hookPlay(){hookReset();const ms=[...document.querySelectorAll('#feed .msg')];
+  ms.forEach((m,i)=>hookTimers.push(setTimeout(()=>m.classList.add('in'),500+i*600)));
+  hookTimers.push(setTimeout(()=>{document.getElementById('hookq').classList.add('in');hookDone=true;},500+ms.length*600+400));}
+function hookFinish(){hookTimers.forEach(clearTimeout);document.querySelectorAll('#feed .msg').forEach(m=>m.classList.add('in'));document.getElementById('hookq').classList.add('in');hookDone=true;}
+// ---------- navigation ----------
+function frags(s){return [...s.querySelectorAll('.frag')];}
+function show(i){i=Math.max(0,Math.min(slides.length-1,i));const v=document.getElementById('demo');if(v&&!v.paused)v.pause();
+  slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
+  if(slides[cur].id==='hook')hookPlay();location.hash='#'+(cur+1);updNotes();}
+function next(){const s=slides[cur];if(s.id==='hook'&&!hookDone){hookFinish();return;}
+  const f=frags(s).find(x=>!x.classList.contains('on'));if(f){f.classList.add('on');return;}show(cur+1);}
+function prev(){show(cur-1);}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ if(e.target.tagName==='VIDEO'&&e.key===' ')return; e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){toggleFS();}
+  else if(e.key==='n'||e.key==='N'){document.getElementById('notesbar').classList.toggle('on');updNotes();}
+  else if(e.key==='s'||e.key==='S'){openSpeaker();}
+  else if(e.key==='r'||e.key==='R'){if(slides[cur].id==='hook')hookPlay();}
+  else if(e.key==='p'||e.key==='P'){const v=document.getElementById('demo');if(slides[cur].contains(v)){v.paused?v.play():v.pause();}}
+  else if(e.key==='w'||e.key==='W'){document.querySelectorAll('.who').forEach(w=>w.style.display=w.style.display==='none'?'block':'none');}
+});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('video'))return;next();});
+setTimeout(()=>document.getElementById('help').style.display='none',6000);if(location.search.includes('shot'))document.getElementById('help').style.display='none';
+// ---------- notes ----------
+let spk=null,t0=null;
+function noteText(i){const a=slides[i]&&slides[i].querySelector('aside.notes');return a?a.textContent.trim():'';}
+function updNotes(){const nb=document.getElementById('notesbar');nb.innerHTML='<b>'+(cur+1)+'.</b> '+noteText(cur);
+  if(spk&&!spk.closed){const d=spk.document;d.getElementById('n').textContent=noteText(cur);d.getElementById('c').textContent='Slide '+(cur+1)+' / '+slides.length+' · '+(slides[cur].dataset.who||'');
+    const nx=slides[cur+1];d.getElementById('x').textContent=nx?('Next: '+(nx.querySelector('h1,h2')||{}).textContent):'End';}}
+function openSpeaker(){spk=window.open('','rk_speaker','width=900,height=640');if(!spk)return;t0=t0||Date.now();
+  spk.document.write('<title>Speaker notes</title><body style="font:22px/1.5 Segoe UI,sans-serif;background:#0f2a20;color:#eef5f0;padding:24px"><div id="c" style="color:#8fd3a8;font-weight:700"></div><div id="t" style="font-size:40px;font-weight:700;margin:6px 0 14px">0:00</div><div id="n"></div><div id="x" style="margin-top:22px;color:#9fb5a8"></div></body>');spk.document.close();
+  spk.addEventListener('keydown',e=>dispatchEvent(new KeyboardEvent('keydown',{key:e.key})));
+  setInterval(()=>{if(spk&&!spk.closed){const s=Math.floor((Date.now()-t0)/1000);spk.document.getElementById('t').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}},1000);updNotes();}
+// ---------- charts ----------
+const C={g:'#1f7a4d',o:'#c47a2c',ink:'#0f2a20',mute:'#6b7d72',line:'#e2e8e0',neg:'#b5600f'};
+function svg(w,h,inner){return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;}
+function fmt(v,d=1){return (v<0?'−':'')+Math.abs(v).toFixed(d);}
+// market bars
+(function(){const rows=[['Core market: 61 banks and finance companies',139.68],['Serviceable: 24 target accounts',60.48],['Our forecast: 5 accounts by month 36 (22.6%)',13.68]];
+  const W=1300;let s='';rows.forEach((r,i)=>{const y=i*120;const w=r[1]/139.68*W;
+  s+=`<text x="0" y="${y+30}" font-size="27" font-weight="600" fill="${C.ink}">${r[0]}</text><rect x="0" y="${y+46}" width="${w}" height="50" rx="6" fill="${i==2?C.ink:C.g}"/><text x="${w+18}" y="${y+82}" font-size="30" font-weight="700" fill="${C.ink}">Rs ${r[1].toFixed(1)}M a year</text>`;});
+  document.getElementById('mkt').innerHTML=svg(1664,360,s);})();
+// forecast bars
+(function(){const sales=[0.600,5.945,12.150,18.505,25.150],cost=[5.654,6.196,8.226,10.310,13.241];const W=960,H=430,x0=70,y0=380,top=30,max=30;const k=(y0-top)/max;let s='';
+  [0,10,20,30].forEach(v=>{const y=y0-v*k;s+=`<line x1="${x0}" x2="${W}" y1="${y}" y2="${y}" stroke="${C.line}" stroke-width="1.5"/><text x="${x0-14}" y="${y+8}" text-anchor="end" font-size="24" fill="${C.mute}">${v}</text>`;});
+  const gw=(W-x0)/5,bw=64;sales.forEach((v,i)=>{const gx=x0+i*gw+gw/2;const hs=v*k,hc=cost[i]*k;
+    s+=`<rect x="${gx-bw-3}" y="${y0-hs}" width="${bw}" height="${hs}" rx="4" fill="${C.g}"/><rect x="${gx+3}" y="${y0-hc}" width="${bw}" height="${hc}" rx="4" fill="${C.o}"/>`;
+    s+=`<text x="${gx-bw/2-3}" y="${y0-hs-10}" text-anchor="middle" font-size="23" font-weight="600" fill="${C.ink}">${v.toFixed(1)}</text><text x="${gx+bw/2+3}" y="${y0-hc-10}" text-anchor="middle" font-size="23" fill="${C.ink}">${cost[i].toFixed(1)}</text>`;
+    s+=`<text x="${gx}" y="${y0+36}" text-anchor="middle" font-size="25" fill="${C.ink}">Year ${i+1}</text>`;});
+  s+=`<rect x="${x0+10}" y="0" width="22" height="22" rx="3" fill="${C.g}"/><text x="${x0+42}" y="19" font-size="24" fill="${C.ink}">Sales</text><rect x="${x0+150}" y="0" width="22" height="22" rx="3" fill="${C.o}"/><text x="${x0+182}" y="19" font-size="24" fill="${C.ink}">Costs</text>`;
+  document.getElementById('fc').innerHTML=svg(W,H+20,s);})();
+// cash line
+(function(){const v=[0,-5.054,-7.370,-3.711,3.394,14.022],lab=['Now','Y1','Y2','Y3','Y4','Y5'];const W=500,H=400,x0=60,x1=470,top=30,bot=350,mn=-10,mx=16;const ky=(bot-top)/(mx-mn);const Y=t=>bot-(t-mn)*ky;let s='';
+  [-10,-5,0,5,10,15].forEach(t=>{s+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t==0?C.mute:C.line}" stroke-width="${t==0?2:1.5}"/><text x="${x0-12}" y="${Y(t)+8}" text-anchor="end" font-size="22" fill="${C.mute}">${t}</text>`;});
+  const X=i=>x0+20+i*(x1-x0-40)/5;s+=`<polyline fill="none" stroke="${C.ink}" stroke-width="3" points="${v.map((t,i)=>X(i)+','+Y(t)).join(' ')}"/>`;
+  v.forEach((t,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(t)}" r="8" fill="${t<0?C.neg:C.g}" stroke="#fff" stroke-width="2"/><text x="${X(i)}" y="${bot+36}" text-anchor="middle" font-size="22" fill="${C.ink}">${lab[i]}</text>`;
+    if(i>0)s+=`<text x="${t<0?X(i):X(i)-14}" y="${t<0?Y(t)+36:Y(t)-6}" text-anchor="${t<0?'middle':'end'}" font-size="22" font-weight="600" fill="${t<0?C.neg:C.g}">${fmt(t)}</text>`;});
+  document.getElementById('cash').innerHTML=svg(W,H+20,s);})();
+// tornado
+(function(){const r=[['Base case',14.022],['Price 20% lower',3.82],['Hosting cost doubled',5.43],['Price lower and hosting doubled',-4.77],['Slow sales',-4.39]];const W=940,x0=420,zero=520,k=(W-zero-150)/14.022;let s='';
+  s+=`<line x1="${zero}" x2="${zero}" y1="0" y2="${r.length*96}" stroke="${C.mute}" stroke-width="2"/>`;
+  r.forEach((d,i)=>{const y=i*96+20,w=Math.abs(d[1])*k,x=d[1]<0?zero-w:zero;
+    s+=`<text x="${0}" y="${y+40}" font-size="25" fill="${C.ink}" ${i==0?'font-weight="700"':''}>${d[0]}</text><rect x="${x}" y="${y+8}" width="${w}" height="48" rx="4" fill="${d[1]<0?C.neg:C.g}"/>`;
+    s+=`<text x="${d[1]<0?zero+14:x+w+12}" y="${y+42}" text-anchor="start" font-size="25" font-weight="700" fill="${d[1]<0?C.neg:C.g}">${d[1]<0?'−':'+'}Rs ${Math.abs(d[1]).toFixed(1)}M</text>`;});
+  document.getElementById('tor').innerHTML=svg(W,r.length*96+30,s);})();
+// hosting bars
+(function(){const d=[['Evaluation',33000],['Month 36','173,250'],['Month 60','297,000']];const vals=[33000,173250,297000],labs=['Rs 33,000','Rs 173,250','Rs 297,000'],sub=['pilot','5 clients','10 clients'];const W=760,H=520,bot=430,top=60,k=(bot-top)/300000;let s='';
+  vals.forEach((v,i)=>{const x=60+i*240,h=v*k;s+=`<rect x="${x}" y="${bot-h}" width="160" height="${h}" rx="5" fill="${i==0?C.ink:C.g}"/><text x="${x+80}" y="${bot-h-14}" text-anchor="middle" font-size="26" font-weight="700" fill="${C.ink}">${labs[i]}</text><text x="${x+80}" y="${bot+36}" text-anchor="middle" font-size="25" fill="${C.ink}">${d[i][0]}</text><text x="${x+80}" y="${bot+68}" text-anchor="middle" font-size="22" fill="${C.mute}">${sub[i]}</text>`;});
+  s+=`<line x1="40" x2="${W-20}" y1="${bot}" y2="${bot}" stroke="${C.mute}" stroke-width="2"/>`;
+  document.getElementById('host').innerHTML=svg(W,H,s);})();
+
+// ---------- toolbar ----------
+function toggleFS(){try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>alertFS());}catch(e){alertFS();}}
+function alertFS(){const b=document.getElementById('fs');b.textContent='Use F11 for full screen';setTimeout(()=>b.textContent='⛶ Full screen',3000);}
+document.getElementById('fs').addEventListener('click',e=>{e.stopPropagation();toggleFS();});
+document.getElementById('bp').addEventListener('click',e=>{e.stopPropagation();prev();});
+document.getElementById('bn').addEventListener('click',e=>{e.stopPropagation();next();});
+document.addEventListener('fullscreenchange',()=>{document.getElementById('fs').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen';fit();});
+let hideT;function wake(){const b=document.getElementById('bar');b.classList.remove('hide');clearTimeout(hideT);hideT=setTimeout(()=>b.classList.add('hide'),2500);}
+addEventListener('mousemove',wake);wake();
+if(location.search.includes('shot'))document.getElementById('bar').style.display='none';
+// start
+const h=parseInt((location.hash||'#1').slice(1))||1;slides.forEach(s=>s.classList.remove('active'));show(h-1);
+if(location.search.includes('print')){hookFinish();}
+</script>
+</body>
+</html>
