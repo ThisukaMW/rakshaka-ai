@@ -312,8 +312,8 @@ aside.notes{display:none}
     <div class="card" style="padding:26px 28px"><div class="lbl">Sales and costs each year (Rs millions)</div><div id="fc"></div></div>
     <div class="card" style="padding:26px 28px"><div class="lbl">Cash in the bank, end of year (Rs M)</div><div id="cash"></div><p class="mini" style="margin-top:4px">Deepest: −Rs 7.55M in month 25</p></div>
   </div>
-  <div class="bar" style="margin-top:22px;padding:20px 30px;font-size:28px">Banks pay <b>Rs 120,000 to 400,000 a month</b> plus usage · Year 3 margin <b>32.3%</b> · cash back above zero in <b>month 46</b> · 5-year NPV <b>Rs 4.14M</b> at 20%</div>
-  <div class="src">Base case, one contract at a time: Bank A from month 13, Finance B month 19, Bank C month 24. Before tax; no telco, grants or sponsor income. Source: Rakshaka Plan (Dec 2026).</div>
+  <div class="bar" style="margin-top:22px;padding:20px 30px;font-size:28px">5-year ROI <b>≈ 207%</b> · Year 3 margin <b>32.3%</b> · cash back above zero in <b>month 46</b> · 5-year NPV <b>Rs 4.14M</b> at 20%</div>
+  <div class="src">Base case, one contract at a time: Bank A from month 13, Finance B month 19, Bank C month 24. Before tax; no telco, grants or sponsor income. ROI = 5-year profit Rs 18.7M ÷ Rs 9.06M maximum funding. Source: Rakshaka Plan (Dec 2026); ROI is our calculation.</div>
 </section>
 
 <section class="slide" data-who="Chanith">
@@ -328,10 +328,11 @@ aside.notes{display:none}
       <tr><td>Largest cash gap</td><td class="n">Rs 7.55M</td><td class="n" style="background:#e9f5ec"><b>≈ Rs 2.7M</b></td></tr>
       <tr><td>5-year profit</td><td class="n">Rs 18.7M</td><td class="n" style="background:#e9f5ec"><b>Rs 51.6M</b></td></tr>
       <tr><td>5-year NPV (20%)</td><td class="n">Rs 4.14M</td><td class="n" style="background:#e9f5ec"><b>≈ Rs 24M</b></td></tr>
+      <tr class="hl"><td><b>5-year ROI</b></td><td class="n"><b>≈ 207%</b></td><td class="n" style="background:var(--green);color:#fff"><b>≈ 570%</b></td></tr>
     </table>
   </div>
   <div class="bar" style="margin-top:24px;padding:20px 30px;font-size:28px">We pursue both from month 1. If the telco signs, we earn <b>sooner</b>. If it doesn't, <b>Plan A still works</b>.</div>
-  <div class="src">Plan B = Plan A plus one telco: Rs 1.5M setup, Rs 800,000 a month from month 4, Rs 2.2M extra running cost in Year 1. These terms are our estimate; no telco has signed yet. Plan A: Rakshaka Plan (Dec 2026).</div>
+  <div class="src">Plan B = Plan A plus one telco: Rs 1.5M setup, Rs 800,000 a month from month 4, Rs 2.2M extra running cost in Year 1. These terms are our estimate; no telco has signed yet. ROI = 5-year profit ÷ Rs 9.06M maximum funding, for both plans, before tax. Plan A: Rakshaka Plan (Dec 2026).</div>
 </section>
 
 <section class="slide" data-who="Geemal">
@@ -377,7 +378,7 @@ aside.notes{display:none}
   <div class="grid g4">
     <div class="card" style="padding:24px 28px"><div class="lbl">Feasible</div><p style="font-size:25px">The model loop is built and tested; the pilot adds channels.</p></div>
     <div class="card" style="padding:24px 28px"><div class="lbl">Valuable</div><p style="font-size:25px">79% of Central Bank complaints are about banks, the "first line of defence".</p></div>
-    <div class="card" style="padding:24px 28px"><div class="lbl">Viable</div><p style="font-size:25px">Plan A: sales pass costs in Year 3. Plan B: profit in Year 1 if a telco signs.</p></div>
+    <div class="card" style="padding:24px 28px"><div class="lbl">Viable</div><p style="font-size:25px">Plan A: about 207% ROI in 5 years. Plan B: profit in Year 1 if a telco signs.</p></div>
     <div class="card" style="padding:24px 28px"><div class="lbl">Scalable</div><p style="font-size:25px">CPU-only model, one connector for every bank.</p></div>
   </div>
   <div class="src">Largest cash gap Rs 7.55M (month 25) × 1.2 = Rs 9.06M. Source: Rakshaka Plan (Dec 2026).</div>
@@ -499,7 +500,7 @@ aside.notes{display:none}
     <tr><td>5</td><td class="n">25.150</td><td class="n">13.241</td><td class="n">11.909</td><td class="n">14.022</td><td class="n" style="background:#e9f5ec"><b>+17.9</b></td></tr>
     <tr class="hl"><td>Total</td><td class="n">62.350</td><td class="n">43.627</td><td class="n">18.723</td><td class="n"></td><td class="n">51.6</td></tr>
   </table>
-  <div class="note">Plan A: largest gap Rs 7.55M in month 25 · funding ceiling Rs 9.06M · payback month 46 · NPV Rs 4.14M at 20% · Year 3 margin 32.3%. Sensitivity (Year 5 cash): price −20% → 3.82; hosting ×2 → 5.43; both → −4.77; slow sales → −4.39. Plan B is our estimate with one telco.</div>
+  <div class="note">Plan A: largest gap Rs 7.55M in month 25 · funding ceiling Rs 9.06M · payback month 46 · NPV Rs 4.14M at 20% · Year 3 margin 32.3%. Sensitivity (Year 5 cash): price −20% → 3.82; hosting ×2 → 5.43; both → −4.77; slow sales → −4.39. Plan B is our estimate with one telco.<br><b>5-year ROI = profit ÷ Rs 9.06M maximum funding:</b> Plan A 18.723 ÷ 9.06 ≈ 207%; Plan B 51.6 ÷ 9.06 ≈ 570%. Plan A on cash received by Year 5: 14.022 ÷ 9.06 ≈ 155%.</div>
 </section>
 <section class="slide" data-who="Backup H">
   <div class="kicker">Backup H · Model report</div>
