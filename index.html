@@ -287,7 +287,7 @@ aside.notes{display:none}
 
 <section class="slide" data-who="Chanith">
   <div class="rubric">Rubric 3 · Financial viability &amp; ROI</div>
-  <h2>Banks only: sales pass costs in Year 3</h2>
+  <h2>Plan A, banks only: sales pass costs in Year 3</h2>
   <div style="display:grid;grid-template-columns:1020px 1fr;gap:40px">
     <div class="card" style="padding:26px 28px"><div class="lbl">Sales and costs each year (Rs millions)</div><div id="fc"></div></div>
     <div class="card" style="padding:26px 28px"><div class="lbl">Cash in the bank, end of year (Rs M)</div><div id="cash"></div><p class="mini" style="margin-top:4px">Deepest: −Rs 7.55M in month 25</p></div>
@@ -296,11 +296,29 @@ aside.notes{display:none}
   <div class="src">Base case, one contract at a time: Bank A from month 13, Finance B month 19, Bank C month 24. Before tax; no telco, grants or sponsor income. Source: Rakshaka Plan (Dec 2026).</div>
 </section>
 
+<section class="slide" data-who="Chanith">
+  <div class="rubric">Rubric 3 · Financial viability &amp; ROI</div>
+  <h2>Plan B, add one telco: profit from Year 1</h2>
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:32px;align-items:start">
+    <div class="card" style="padding:26px 28px"><div class="lbl">Result each year (Rs millions)</div><div id="ab"></div></div>
+    <table class="t" style="font-size:28px;white-space:nowrap">
+      <tr><th></th><th class="n">Plan A</th><th class="n" style="background:var(--green)">Plan B</th></tr>
+      <tr><td>Year 1 result</td><td class="n" style="color:var(--amber)">−Rs 5.05M</td><td class="n" style="background:#e9f5ec"><b>+Rs 1.47M</b></td></tr>
+      <tr><td>Cash back above 0</td><td class="n">month 46</td><td class="n" style="background:#e9f5ec"><b>≈ month 13</b></td></tr>
+      <tr><td>Largest cash gap</td><td class="n">Rs 7.55M</td><td class="n" style="background:#e9f5ec"><b>≈ Rs 2.7M</b></td></tr>
+      <tr><td>5-year profit</td><td class="n">Rs 18.7M</td><td class="n" style="background:#e9f5ec"><b>Rs 51.6M</b></td></tr>
+      <tr><td>5-year NPV (20%)</td><td class="n">Rs 4.14M</td><td class="n" style="background:#e9f5ec"><b>≈ Rs 24M</b></td></tr>
+    </table>
+  </div>
+  <div class="bar" style="margin-top:24px;padding:20px 30px;font-size:28px">We pursue both from month 1. If the telco signs, we earn <b>sooner</b>. If it doesn't, <b>Plan A still works</b>.</div>
+  <div class="src">Plan B = Plan A plus one telco: Rs 1.5M setup, Rs 800,000 a month from month 4, Rs 2.2M extra running cost in Year 1. These terms are our estimate; no telco has signed yet. Plan A: Rakshaka Plan (Dec 2026).</div>
+</section>
+
 <section class="slide" data-who="Geemal">
   <div class="rubric">Rubric 4 · Implementation &amp; scalability</div>
   <h2>Money is released only when each gate is passed</h2>
   <div class="grid g4" style="align-items:stretch">
-    <div class="gate first"><div class="m">MONTHS 1–4</div><h3>Prove demand</h3><p>Talk to 3+ banks and 2 finance companies. Insurance quotes, a pilot sponsor. Spend cap Rs 2.68M.</p>
+    <div class="gate first"><div class="m">MONTHS 1–4</div><h3>Prove demand</h3><p>Talk to 3+ banks, 2 finance companies and a telco. Insurance quotes, a pilot sponsor. Spend cap Rs 2.68M.</p>
       <div class="build">Build: WhatsApp bot, redaction, link check, CI on every change</div><div class="gt">Gate: signed pilot scope and budget owner</div></div>
     <div class="gate"><div class="m">MONTHS 5–7</div><h3>Shadow pilot</h3><p>12 weeks beside the bank's help line. Customers see nothing yet. Native speakers label samples in every language.</p>
       <div class="build">Build: bank connector, Radar v1, retrain on real labels</div><div class="gt">Gate: measured results</div></div>
@@ -339,7 +357,7 @@ aside.notes{display:none}
   <div class="grid g4">
     <div class="card" style="padding:24px 28px"><div class="lbl">Feasible</div><p style="font-size:25px">The model loop is built and tested; the pilot adds channels.</p></div>
     <div class="card" style="padding:24px 28px"><div class="lbl">Valuable</div><p style="font-size:25px">79% of Central Bank complaints are about banks, the "first line of defence".</p></div>
-    <div class="card" style="padding:24px 28px"><div class="lbl">Viable</div><p style="font-size:25px">Paid from the pilot; sales pass costs in Year 3; NPV Rs 4.14M.</p></div>
+    <div class="card" style="padding:24px 28px"><div class="lbl">Viable</div><p style="font-size:25px">Plan A: sales pass costs in Year 3. Plan B: profit in Year 1 if a telco signs.</p></div>
     <div class="card" style="padding:24px 28px"><div class="lbl">Scalable</div><p style="font-size:25px">CPU-only model, one connector for every bank.</p></div>
   </div>
   <div class="src">Largest cash gap Rs 7.55M (month 25) × 1.2 = Rs 9.06M. Source: Rakshaka Plan (Dec 2026).</div>
@@ -356,7 +374,7 @@ aside.notes{display:none}
 
 <section class="slide dark" data-who="Backup">
   <div style="margin-top:300px"><div class="kicker">Backup slides</div><h1>For questions</h1>
-  <p style="margin-top:40px;color:#cfe0d6">A · Pricing &nbsp;·&nbsp; B · Risks &nbsp;·&nbsp; C · Safety and bank rules &nbsp;·&nbsp; D · Telco upside<br>E · Free-version income &nbsp;·&nbsp; F · A bank's own return &nbsp;·&nbsp; G · 5-year table</p></div>
+  <p style="margin-top:40px;color:#cfe0d6">A · Pricing &nbsp;·&nbsp; B · Risks &nbsp;·&nbsp; C · Safety and bank rules<br>D · Free-version income &nbsp;·&nbsp; E · A bank's own return &nbsp;·&nbsp; F · 5-year table</p></div>
 </section>
 
 <section class="slide" data-who="Backup A">
@@ -378,13 +396,13 @@ aside.notes{display:none}
 
 <section class="slide" data-who="Backup B">
   <div class="kicker">Backup B · Risks</div>
-  <h2>What could go wrong, and the upside we don't count</h2>
+  <h2>Plan A: what could go wrong, and what we do</h2>
   <div style="display:grid;grid-template-columns:1000px 1fr;gap:36px">
     <div class="card" style="padding:26px 28px"><div class="lbl">Cash at the end of Year 5 (Rs M)</div><div id="tor"></div></div>
     <div>
       <div class="card" style="margin-bottom:20px"><div class="lbl">Banks sign late</div><p>Bank A is 61% of Year 2 sales. We talk to several banks from month 1, with no exclusive deals.</p></div>
       <div class="card" style="margin-bottom:20px"><div class="lbl">Wrong answer or data leak</div><p>NOT SURE instead of guessing, stop the affected processing, tell the bank, cyber insurance.</p></div>
-      <div class="card" style="border:2px dashed var(--green);background:#f1f8f3"><div class="lbl">Upside, not in our numbers</div><p>A telco could offer Rakshaka to all its customers on the same platform. We'd welcome it, but the plan works without it.</p></div>
+      <div class="card" style="border:2px dashed var(--green);background:#f1f8f3"><div class="lbl">If the telco signs late</div><p>Plan B's profit moves later: about two months' delay uses up the Year 1 profit. Plan A does not depend on it.</p></div>
     </div>
   </div>
   <div class="src">A Rs 5M breach in month 36 would raise the largest cash gap to Rs 8.71M. Source: Rakshaka Plan (Dec 2026), sensitivity analysis.</div>
@@ -407,20 +425,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide" data-who="Backup D">
-  <div class="kicker">Backup D · Telco upside</div>
-  <h2>If one telco signs: our estimate, not in the plan</h2>
-  <table class="t" style="width:1300px">
-    <tr><th></th><th class="n">Banks only (our plan)</th><th class="n">Plus one telco (upside)</th></tr>
-    <tr><td>Year 1 result</td><td class="n">−Rs 5.05M</td><td class="n">+Rs 1.47M</td></tr>
-    <tr><td>Largest cash gap</td><td class="n">Rs 7.55M</td><td class="n">≈ Rs 2.7M</td></tr>
-    <tr><td>Cash back above zero</td><td class="n">month 46</td><td class="n">≈ month 13</td></tr>
-    <tr><td>5-year NPV (20%)</td><td class="n">Rs 4.14M</td><td class="n">≈ Rs 24M</td></tr>
-  </table>
-  <div class="note">Telco terms are our assumptions: Rs 1.5M setup, Rs 800,000 a month from month 4, Rs 2.2M extra running cost in Year 1. No telco has agreed to this. That is why it is upside, not plan.</div>
-</section>
-
-<section class="slide" data-who="Backup E">
-  <div class="kicker">Backup E · Free-version income</div>
+  <div class="kicker">Backup D · Free-version income</div>
   <h2>The free version can also earn (not counted)</h2>
   <div class="grid g3">
     <div class="card"><div class="lbl">Verified sponsors</div><p>"Protected by [bank or insurer]" safety tips beside each answer. Example: 2 sponsors × Rs 50,000 a month = Rs 1.2M a year.</p></div>
@@ -430,8 +435,8 @@ aside.notes{display:none}
   <div class="note">Our ad rule: no open ad networks, because scammers buy ads too. Ads never use what people forward. The checker is always free for the public.</div>
 </section>
 
-<section class="slide" data-who="Backup F">
-  <div class="kicker">Backup F · A bank's own return</div>
+<section class="slide" data-who="Backup E">
+  <div class="kicker">Backup E · A bank's own return</div>
   <h2>How a bank can judge if it pays off</h2>
   <div class="flow" style="margin-top:30px">
     <div class="card" style="text-align:center;min-width:420px"><div class="big">Rs 3.6M</div><p>Growth plan, first year (incl. setup)</p></div><div class="arrow">vs</div>
@@ -442,8 +447,8 @@ aside.notes{display:none}
   <div class="note">Count only the bank's own costs and losses, net of recoveries. We found no Sri Lankan rule that makes banks repay scam victims, so we don't claim refund savings.</div>
 </section>
 
-<section class="slide" data-who="Backup G">
-  <div class="kicker">Backup G · 5-year table (banks only)</div>
+<section class="slide" data-who="Backup F">
+  <div class="kicker">Backup F · 5-year table (banks only)</div>
   <h2>Rs millions, base case</h2>
   <table class="t" style="width:1400px">
     <tr><th>Year</th><th class="n">Sales</th><th class="n">Costs</th><th class="n">Result</th><th class="n">Cash at year end</th></tr>
@@ -531,6 +536,14 @@ function fmt(v,d=1){return (v<0?'−':'')+Math.abs(v).toFixed(d);}
   v.forEach((t,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(t)}" r="8" fill="${t<0?C.neg:C.g}" stroke="#fff" stroke-width="2"/><text x="${X(i)}" y="${bot+36}" text-anchor="middle" font-size="22" fill="${C.ink}">${lab[i]}</text>`;
     if(i>0)s+=`<text x="${t<0?X(i):X(i)-14}" y="${t<0?Y(t)+36:Y(t)-6}" text-anchor="${t<0?'middle':'end'}" font-size="22" font-weight="600" fill="${t<0?C.neg:C.g}">${fmt(t)}</text>`;});
   document.getElementById('cash').innerHTML=svg(W,H+20,s);})();
+// plan A vs B
+(function(){const a=[-5.054,-0.251,3.924,8.195,11.909],b=[1.47,6.9,10.7,14.6,17.9];const W=840,H=440,x0=64,zero=292,k=13.4,ga='#8a968e';let s='';
+  [-5,0,5,10,15,20].forEach(v=>{const y=zero-v*k;s+=`<line x1="${x0}" x2="${W}" y1="${y}" y2="${y}" stroke="${v==0?C.mute:C.line}" stroke-width="${v==0?2:1.5}"/><text x="${x0-12}" y="${y+8}" text-anchor="end" font-size="23" fill="${C.mute}">${v<0?'−'+(-v):v}</text>`;});
+  const gw=(W-x0)/5,bw=62;a.forEach((v,i)=>{const gx=x0+i*gw+gw/2;[[v,gx-bw-3,ga],[b[i],gx+3,C.g]].forEach(([t,x,col],n)=>{const h=Math.abs(t)*k;
+    s+=`<rect x="${x}" y="${t<0?zero:zero-h}" width="${bw}" height="${h}" rx="4" fill="${col}"/><text x="${x+bw/2}" y="${t<0?zero+h+26:zero-h-9}" text-anchor="middle" font-size="23" font-weight="${n?700:500}" fill="${t<0?C.neg:C.ink}">${t<0?'−':'+'}${Math.abs(t).toFixed(1)}</text>`;});
+    s+=`<text x="${gx}" y="${H-8}" text-anchor="middle" font-size="25" fill="${C.ink}">Year ${i+1}</text>`;});
+  s+=`<rect x="${x0+12}" y="36" width="22" height="22" rx="3" fill="${ga}"/><text x="${x0+44}" y="55" font-size="24" fill="${C.ink}">Plan A: banks only</text><rect x="${x0+12}" y="74" width="22" height="22" rx="3" fill="${C.g}"/><text x="${x0+44}" y="93" font-size="24" fill="${C.ink}">Plan B: banks + 1 telco</text>`;
+  document.getElementById('ab').innerHTML=svg(W,H,s);})();
 // tornado
 (function(){const r=[['Base case',14.022],['Price 20% lower',3.82],['Hosting cost doubled',5.43],['Price lower and hosting doubled',-4.77],['Slow sales',-4.39]];const W=940,x0=420,zero=520,k=(W-zero-150)/14.022;let s='';
   s+=`<line x1="${zero}" x2="${zero}" y1="0" y2="${r.length*96}" stroke="${C.mute}" stroke-width="2"/>`;
